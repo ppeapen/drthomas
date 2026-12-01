@@ -23,7 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import amarpreetPortrait from "@/assets/amarpreet-sidhu.jpg.asset.json";
 import ankePortrait from "@/assets/anke-heyer.jpg.asset.json";
-import buffaloMilkingImage from "@/assets/buffalo-milking-parlor.png.asset.json";
+import drThomasFieldImage from "@/assets/dr-thomas-field.jpg.asset.json";
 import consultancyLogo from "@/assets/dtlc-banner-logo.png.asset.json";
 import hansPortrait from "@/assets/hans-gisel-ekdahl.jpg.asset.json";
 import hassanPortrait from "@/assets/hassan-saleem.jpg.asset.json";
@@ -182,8 +182,8 @@ function Index() {
           <div className="hero__media">
             <img
               className="hero__image"
-              src={buffaloMilkingImage.url}
-              alt="Water buffaloes in a clean milking parlor with modern milking equipment"
+              src={drThomasFieldImage.url}
+              alt="Dr. C. S. Thomas in a flowering field"
               fetchPriority="high"
             />
           </div>
