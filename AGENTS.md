@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project conventions
+- Keep public contact submissions behind a validated `.functions.ts` server function and make stored inquiry data inaccessible to visitor queries; this protects visitor details while preserving a usable contact flow.
