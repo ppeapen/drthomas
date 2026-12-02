@@ -74,16 +74,16 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+    head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "Dr. C. S. Thomas" },
+      { property: "og:image", content: "https://ppeapen.github.io/drthomas/images/og-image.jpg" },
+      { property: "og:url", content: "https://ppeapen.github.io/drthomas/" },
+      { name: "twitter:image", content: "https://ppeapen.github.io/drthomas/images/og-image.jpg" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
-       { property: "og:image", content: "https://ppeapen.github.io/drthomas/images/og-image.jpg" },
-	{ property: "og:url", content: "https://ppeapen.github.io/drthomas/" },
-	{ name: "twitter:image", content: "https://ppeapen.github.io/drthomas/images/og-image.jpg" },
-	{ name: "twitter:card", content: "summary_large_image" },
     links: [
       {
         rel: "stylesheet",
@@ -95,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/drthomas/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,
