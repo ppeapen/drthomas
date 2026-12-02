@@ -80,6 +80,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "Dr. C. S. Thomas" },
     ],
+       { property: "og:image", content: "https://ppeapen.github.io/drthomas/images/og-image.jpg" },
+	{ property: "og:url", content: "https://ppeapen.github.io/drthomas/" },
+	{ name: "twitter:image", content: "https://ppeapen.github.io/drthomas/images/og-image.jpg" },
+	{ name: "twitter:card", content: "summary_large_image" },
     links: [
       {
         rel: "stylesheet",
