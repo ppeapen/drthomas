@@ -1,3 +1,3 @@
 - [x] Feature Dr. Thomas using the supplied wide field portrait.
 - [x] Record dairyreporter@gmail.com as the inquiry recipient.
-- [ ] Enable inquiry-email alerts after a verified sender domain is configured (currently blocked: no sender domain is set up).
+- [x] Replace the contact form and server submission with WhatsApp and email-app links.

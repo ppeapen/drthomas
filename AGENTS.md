@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project conventions
-- Keep public contact submissions behind a validated `.functions.ts` server function and make stored inquiry data inaccessible to visitor queries; this protects visitor details while preserving a usable contact flow.
+- Route prospective clients through WhatsApp first and a `mailto:` link second; keep outreach client-side without storing submissions or adding contact server handlers, so visitors can contact Dr. Thomas directly.

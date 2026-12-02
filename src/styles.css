@@ -223,7 +223,7 @@
 .contact-section { padding-block: 6.5rem; background: var(--surface-cool); }
 .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 5rem; align-items: start; }
 .contact-copy h2 { font-size: 3.55rem; }
-.contact-copy > p:not(.eyebrow):not(.contact-note) { max-width: 32rem; margin: 1.25rem 0 2rem; color: var(--muted-foreground); font-size: 0.98rem; line-height: 1.75; }
+.contact-copy > p:not(.eyebrow) { max-width: 32rem; margin: 1.25rem 0 2rem; color: var(--muted-foreground); font-size: 0.98rem; line-height: 1.75; }
 .contact-links { display: grid; max-width: 28rem; border-top: 1px solid var(--border); }
 .contact-links a { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 0; border-bottom: 1px solid var(--border); color: var(--foreground); text-decoration: none; }
 .contact-links a > svg:first-child { width: 1.15rem; color: var(--primary); }
@@ -231,25 +231,12 @@
 .contact-links span { display: grid; gap: 0.2rem; }
 .contact-links small { color: var(--muted-foreground); font-size: 0.72rem; }
 .contact-links strong { font-size: 0.9rem; }
-.contact-note { display: flex; align-items: flex-start; gap: 0.55rem; max-width: 28rem; margin: 1.5rem 0 0; color: var(--muted-foreground); font-size: 0.76rem; line-height: 1.55; }
-.contact-note svg { width: 1rem; flex: none; color: var(--brand-gold); }
-.contact-form { padding: 2rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); box-shadow: var(--shadow-soft); }
-.contact-form__heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
-.contact-form__heading p { margin: 0; color: var(--muted-foreground); font-size: 0.75rem; }
-.contact-form__heading p span, .form-field label > span:not(.field-optional) { color: var(--brand-red); }
-.form-field { display: grid; gap: 0.45rem; margin-bottom: 1.1rem; }
-.form-field label { color: var(--foreground); font-size: 0.78rem; font-weight: 700; }
-.field-optional { margin-left: 0.35rem; color: var(--muted-foreground); font-size: 0.72rem; font-weight: 400; }
-.form-field input, .form-field textarea { border-color: var(--border); border-radius: var(--radius); background: var(--background); font-family: var(--font-body); font-size: 0.87rem; }
-.form-field textarea { min-height: 8.5rem; resize: vertical; }
-.form-field input::placeholder, .form-field textarea::placeholder { color: var(--muted-foreground); opacity: 0.78; }
-.honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-.form-feedback { display: flex; align-items: flex-start; gap: 0.55rem; margin: 0 0 1rem; font-size: 0.82rem; line-height: 1.5; }
-.form-feedback svg { width: 1rem; flex: none; }
-.form-feedback--success { color: var(--primary); }
-.form-feedback--error { color: var(--destructive); }
-.contact-submit { min-width: 11rem; }
-.form-privacy { margin: 0.8rem 0 0; color: var(--muted-foreground); font-size: 0.72rem; line-height: 1.5; }
+.contact-actions { display: grid; align-content: start; gap: 0.85rem; max-width: 31rem; padding-top: 0.3rem; }
+.contact-actions > .section-index { margin-bottom: 0.25rem; }
+.contact-action { width: 100%; min-height: 3.5rem; justify-content: space-between; gap: 0.75rem; white-space: normal; }
+.contact-action svg { width: 1.1rem; height: 1.1rem; flex: none; }
+.contact-action svg:last-child { margin-left: auto; }
+.contact-actions__note { margin: 0.25rem 0 0; color: var(--muted-foreground); font-size: 0.76rem; line-height: 1.55; }
 .site-footer { padding-block: 2.5rem 1.3rem; background: var(--background); }
 .site-footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-bottom: 1.7rem; border-bottom: 1px solid var(--border); }
 .brand-link--footer { flex-basis: 12rem; }
@@ -340,8 +327,7 @@
   .testimonial-item > p { font-size: 1.1rem; }
   .contact-section { padding-block: 4.5rem; }
   .contact-copy h2 { font-size: 2.85rem; }
-  .contact-form { padding: 1.25rem; }
-  .contact-form__heading { align-items: flex-start; flex-direction: column; gap: 0.4rem; }
+  .contact-actions { max-width: none; }
   .site-footer__inner { align-items: flex-start; flex-direction: column; gap: 1rem; }
   .site-footer__bottom { flex-direction: column; gap: 0.45rem; }
 }

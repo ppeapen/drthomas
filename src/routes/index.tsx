@@ -1,16 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Award,
   BookOpen,
-  Check,
   Globe2,
   Mail,
   Menu,
+  MessageCircle,
   Moon,
   Phone,
   Quote,
@@ -19,8 +18,6 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import amarpreetPortrait from "@/assets/amarpreet-sidhu.jpg.asset.json";
 import ankePortrait from "@/assets/anke-heyer.jpg.asset.json";
 import drThomasFieldImage from "@/assets/dr-thomas-field.jpg.asset.json";
@@ -29,8 +26,6 @@ import hansPortrait from "@/assets/hans-gisel-ekdahl.jpg.asset.json";
 import hassanPortrait from "@/assets/hassan-saleem.jpg.asset.json";
 import hemantPortrait from "@/assets/hemant-ogale.jpg.asset.json";
 import jaideepPortrait from "@/assets/jaideep-pawar.jpg.asset.json";
-import { contactInquiryInputSchema } from "@/lib/contact-schema";
-import { submitContactInquiry } from "@/lib/contact.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -62,12 +57,6 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [feedback, setFeedback] = useState<{
-    kind: "success" | "error";
-    message: string;
-  } | null>(null);
-  const submitInquiry = useServerFn(submitContactInquiry);
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("dtlc-theme");
@@ -83,49 +72,6 @@ function Index() {
       window.localStorage.setItem("dtlc-theme", nextTheme);
       return nextTheme;
     });
-  };
-
-  const handleContactSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-    const validated = contactInquiryInputSchema.safeParse({
-      name: String(formData.get("name") ?? ""),
-      email: String(formData.get("email") ?? ""),
-      phone: String(formData.get("phone") ?? ""),
-      message: String(formData.get("message") ?? ""),
-      website: String(formData.get("website") ?? ""),
-    });
-
-    if (!validated.success) {
-      setFeedback({
-        kind: "error",
-        message: validated.error.issues[0]?.message ?? "Please check the form and try again.",
-      });
-      return;
-    }
-
-    setSubmitting(true);
-    setFeedback(null);
-    try {
-      const result = await submitInquiry({ data: validated.data });
-      if (!result.ok) {
-        setFeedback({ kind: "error", message: result.message });
-        return;
-      }
-      form.reset();
-      setFeedback({
-        kind: "success",
-        message: "Your inquiry has been submitted securely. Thank you for getting in touch.",
-      });
-    } catch {
-      setFeedback({
-        kind: "error",
-        message: "We couldn't submit your inquiry just now. Please try again or call Dr. Thomas.",
-      });
-    } finally {
-      setSubmitting(false);
-    }
   };
 
   return (
@@ -431,49 +377,25 @@ function Index() {
             <div className="contact-copy">
               <p className="eyebrow"><span className="eyebrow__rule" /> Contact</p>
               <h2>Let’s talk about<br /><em>your dairy project.</em></h2>
-              <p>Share a little about your farm, herd, or consultancy needs. Dr. Thomas works with farmers, cooperatives, industry, and public-sector teams.</p>
+              <p>Dr. Thomas works with farmers, cooperatives, industry, and public-sector teams. WhatsApp is the preferred way to start a conversation.</p>
               <div className="contact-links">
                 <a href="tel:+919623442842"><Phone aria-hidden="true" /><span><small>Call directly</small><strong>+91 96234 42842</strong></span><ArrowUpRight aria-hidden="true" /></a>
-                <a href="https://wa.link/93rm1z" target="_blank" rel="noreferrer"><Globe2 aria-hidden="true" /><span><small>Message on WhatsApp</small><strong>Start a conversation</strong></span><ArrowUpRight aria-hidden="true" /></a>
               </div>
-              <p className="contact-note"><Mail aria-hidden="true" /> Your details are kept private and used only to respond to your inquiry.</p>
             </div>
-            <form className="contact-form" onSubmit={handleContactSubmit} noValidate>
-              <div className="contact-form__heading">
-                <span className="section-index">Project enquiry</span>
-                <p>Fields marked <span aria-hidden="true">*</span> are required.</p>
-              </div>
-              <div className="form-field">
-                <label htmlFor="contact-name">Name <span aria-hidden="true">*</span></label>
-                <Input id="contact-name" name="name" autoComplete="name" required maxLength={120} placeholder="Your name" />
-              </div>
-              <div className="form-field">
-                <label htmlFor="contact-email">Email address <span aria-hidden="true">*</span></label>
-                <Input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" />
-              </div>
-              <div className="form-field">
-                <label htmlFor="contact-phone">Mobile phone <span className="field-optional">Optional</span></label>
-                <Input id="contact-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="Include country code if possible" />
-              </div>
-              <div className="form-field">
-                <label htmlFor="contact-message">How can Dr. Thomas help? <span aria-hidden="true">*</span></label>
-                <Textarea id="contact-message" name="message" required maxLength={4000} rows={5} placeholder="Tell us about your farm or project" />
-              </div>
-              <div className="honeypot" aria-hidden="true">
-                <label htmlFor="contact-website">Leave this field empty</label>
-                <Input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
-              </div>
-              {feedback ? (
-                <p className={`form-feedback form-feedback--${feedback.kind}`} role="status">
-                  {feedback.kind === "success" ? <Check aria-hidden="true" /> : null}
-                  {feedback.message}
-                </p>
-              ) : null}
-              <Button type="submit" size="lg" className="contact-submit" disabled={submitting}>
-                {submitting ? "Sending…" : "Submit inquiry"}<ArrowRight aria-hidden="true" />
+            <div className="contact-actions">
+              <p className="section-index">Get in touch directly</p>
+              <Button asChild size="lg" className="contact-action">
+                <a href="https://wa.link/93rm1z" target="_blank" rel="noreferrer">
+                  <MessageCircle aria-hidden="true" /> WhatsApp Dr. Thomas <ArrowUpRight aria-hidden="true" />
+                </a>
               </Button>
-              <p className="form-privacy">Your name, email, and message are required. Mobile phone is optional.</p>
-            </form>
+              <Button asChild variant="outline" size="lg" className="contact-action">
+                <a href="mailto:dairyreporter@gmail.com">
+                  <Mail aria-hidden="true" /> Email dairyreporter@gmail.com <ArrowUpRight aria-hidden="true" />
+                </a>
+              </Button>
+              <p className="contact-actions__note">The email button opens your device’s email app.</p>
+            </div>
           </div>
         </section>
       </main>
